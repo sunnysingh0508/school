@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bright Future School</title>
+  <style>
+    /* Basic page reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #1d3557;
+      background-color: #f6f9ff;
+    }
+
+    /* Header styles */
+    header {
+      background-color: #2a65d7;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #a8d1ff;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+      padding: 40px 0;
+    }
+
+    .banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .banner-text {
+      max-width: 540px;
+    }
+
+    .banner h1 {
+      font-size: 2.7rem;
+      margin-bottom: 20px;
+    }
+
+    .banner p {
+      font-size: 1rem;
+      margin-bottom: 25px;
+      color: #324a6f;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: #2a65d7;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #1f53b5;
+      transform: translateY(-2px);
+    }
+
+    .banner-image {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(42, 101, 215, 0.15);
+    }
+
+    .banner-image img {
+      width: 100%;
+      display: block;
+    }
+
+    section {
+      margin-bottom: 50px;
+      padding: 30px 0;
+      border-bottom: 1px solid #dce2f0;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #1d3557;
+    }
+
+    .about-text,
+    .courses-list,
+    .contact-details {
+      color: #465b82;
+      font-size: 1rem;
+    }
+
+    .courses-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .course-card {
+      background-color: white;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(46, 84, 148, 0.08);
+    }
+
+    .course-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+      color: #2a65d7;
+    }
+
+    .course-card p {
+      color: #5b6f8f;
+      font-size: 0.95rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 18px;
+      max-width: 600px;
+    }
+
+    .contact-form label {
+      font-weight: 600;
+      color: #2a65d7;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #c7d0ea;
+      border-radius: 10px;
+      font-size: 1rem;
+      color: #1d3557;
+      background-color: white;
+    }
+
+    .contact-form textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      width: fit-content;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 28px;
+      background-color: #2a65d7;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .contact-form button:hover {
+      background-color: #1f53b5;
+      transform: translateY(-2px);
+    }
+
+    .info-box {
+      margin-top: 20px;
+      padding: 18px 22px;
+      background-color: #e9f1ff;
+      border-left: 4px solid #2a65d7;
+      border-radius: 12px;
+      color: #1d3557;
+    }
+
+    .welcome-button {
+      margin-top: 24px;
+      background-color: #48a9ff;
+    }
+
+    .welcome-button:hover {
+      background-color: #2f86f0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0 40px;
+      color: #6a7c99;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 860px) {
+      .banner {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        width: 100%;
+      }
+
+      nav a {
+        margin-left: 0;
+        margin-right: 20px;
+      }
+
+      header {
+        padding: 20px 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .logo {
+        margin-bottom: 14px;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 10px 10px 0 0;
+      }
+
+      section {
+        padding: 24px 0;
+      }
+
+      .courses-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Bright Future School</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="home" class="banner">
+      <div class="banner-text">
+        <h1>Learning Today for a Brighter Tomorrow</h1>
+        <p>Welcome to Bright Future School. We provide a friendly learning environment where every student can grow, explore, and feel supported.</p>
+        <button class="btn-primary welcome-button" id="welcomeButton">See Welcome Message</button>
+      </div>
+      <div class="banner-image">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" alt="School banner image">
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About Our School</h2>
+      <p class="about-text">Bright Future School offers a safe and modern space for students to develop strong academic skills and creative thinking. Our teachers care about every learner and help build confidence through fun activities and meaningful lessons.</p>
+    </section>
+
+    <section id="courses">
+      <h2>Courses We Offer</h2>
+      <div class="courses-list">
+        <article class="course-card">
+          <h3>Math Excellence</h3>
+          <p>Strengthen core math skills with interactive lessons in algebra, geometry, and problem solving.</p>
+        </article>
+        <article class="course-card">
+          <h3>Science Explorers</h3>
+          <p>Discover science through experiments, hands-on projects, and real-world examples.</p>
+        </article>
+        <article class="course-card">
+          <h3>Language Arts</h3>
+          <p>Improve reading, writing, and speaking abilities using stories, poetry, and discussion.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form class="contact-form" id="contactForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Your email address">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Write your message here"></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+      <div class="info-box">
+        <p>Fill in the contact form and we will reply as soon as possible. We are happy to help students and families learn more about our school.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Bright Future School &copy; 2026 | A clean and simple school website example.</p>
+  </footer>
+
+  <script>
+    // Get form and input elements from the page
+    const contactForm = document.getElementById('contactForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const messageInput = document.getElementById('message');
+    const welcomeButton = document.getElementById('welcomeButton');
+
+    // Function to check if an email address has a valid format
+    function isValidEmail(email) {
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailPattern.test(email);
+    }
+
+    // Show a short welcome alert when the welcome button is clicked
+    welcomeButton.addEventListener('click', function () {
+      alert('Welcome to our school! We are excited to help you learn and grow.');
+    });
+
+    // Validate the contact form before submission
+    contactForm.addEventListener('submit', function (event) {
+      event.preventDefault(); // Stop the form from submitting normally
+
+      const nameValue = nameInput.value.trim();
+      const emailValue = emailInput.value.trim();
+      const messageValue = messageInput.value.trim();
+
+      if (nameValue === '' || emailValue === '' || messageValue === '') {
+        alert('Please fill in all fields before sending your message.');
+        return;
+      }
+
+      if (!isValidEmail(emailValue)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      // If validation passes, show a success message
+      alert('Thank you, ' + nameValue + '! Your message has been sent successfully.');
+
+      // Reset the form so it is ready for a new message
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
